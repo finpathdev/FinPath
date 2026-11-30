@@ -24,9 +24,11 @@ function grab(source, name){
 }
 
 test('service worker cache includes the shared stylesheet', function(){
-  assert.match(sw, /const CACHE = 'finpath-v58'/);
+  const version = sw.match(/const CACHE = 'finpath-v(\d+)'/);
+  assert.ok(version, 'sw.js declares a finpath-vN cache');
+  assert.match(sw, new RegExp('cache finpath-v' + version[1] + '\\b'), 'header comment matches CACHE');
   assert.match(sw, /css\/finpath\.css/);
-  assert.doesNotMatch(sw, /finpath-v57/);
+  assert.doesNotMatch(sw, new RegExp("'finpath-v" + (Number(version[1]) - 1) + "'"));
 });
 
 test('playground deflates the ending balance instead of rerunning the annuity at rate minus 3', function(){
@@ -236,6 +238,8 @@ test('the offline shell is scoped to app entry pages and its own cache', async f
   const deleted = [];
   const saved = new Map();
   const scope = 'https://example.com/FinPath/';
+  const currentCache = 'finpath-v' + sw.match(/const CACHE = 'finpath-v(\d+)'/)[1];
+  const previousCache = 'finpath-v' + (Number(currentCache.slice(10)) - 1);
   const cache = {
     put: async function(url, response){ saved.set(String(url), response); },
     match: async function(url){ return saved.get(String(url)); }
@@ -251,7 +255,7 @@ test('the offline shell is scoped to app entry pages and its own cache', async f
     },
     caches: {
       open: async function(){ return cache; },
-      keys: async function(){ return ['finpath-v57', 'finpath-v58', 'another-app']; },
+      keys: async function(){ return [previousCache, currentCache, 'another-app']; },
       delete: async function(key){ deleted.push(key); }
     },
     fetch: async function(){
@@ -262,7 +266,7 @@ test('the offline shell is scoped to app entry pages and its own cache', async f
   let activation;
   listeners.activate({ waitUntil: function(task){ activation = task; } });
   await activation;
-  assert.deepEqual(deleted, ['finpath-v57']);
+  assert.deepEqual(deleted, [previousCache]);
 
   function request(url, mode){
     let response;
@@ -311,4 +315,46 @@ test('intelligence sync keeps local changes made during the pull and a failed pu
   pulled({ progress: ['previous-account'] });
   await switching;
   assert.deepEqual(progress, ['during-pull', 'cloud', 'during-push']);
+});
+
+test('glossary term popups are announced to screen readers and reset when closed', async function(){
+  assert.match(html, /aria-live="polite" aria-atomic="true" id="termAnnounce" class="sr-only"/);
+  assert.doesNotMatch(html, /class="term" role="button" tabindex="0" data-term=/, 'every static term starts collapsed');
+  const nodes = {};
+  function el(){
+    const attrs = {};
+    return {
+      style: {}, textContent: '', innerHTML: '',
+      setAttribute: function(k, v){ attrs[k] = String(v); },
+      getAttribute: function(k){ return k in attrs ? attrs[k] : null; },
+      removeAttribute: function(k){ delete attrs[k]; },
+      getBoundingClientRect: function(){ return { left: 40, bottom: 120 }; },
+      remove: function(){ if(nodes[this.id] === this) delete nodes[this.id]; }
+    };
+  }
+  const announce = el(); nodes.termAnnounce = announce;
+  const ctx = {
+    window: { innerWidth: 400, innerHeight: 800 },
+    document: {
+      getElementById: function(id){ return nodes[id] || null; },
+      createElement: function(){ return el(); },
+      body: { appendChild: function(n){ nodes[n.id] = n; } },
+      addEventListener: function(){}
+    },
+    setTimeout: function(fn){ fn(); },
+    escapeHtml: function(s){ return String(s); },
+    lookupTerm: function(t){ return t === 'APY' ? 'Annual percentage yield.' : null; }
+  };
+  vm.runInNewContext('let _termAnchor = null;\n' + grab(html, 'showTerm') + '\n' + grab(html, 'hideTerm') + '\nthis.showTerm = showTerm; this.hideTerm = hideTerm;', ctx);
+  const term = el();
+  ctx.showTerm({ stopPropagation: function(){}, currentTarget: term }, 'APY');
+  assert.equal(nodes.termPop.getAttribute('role'), 'tooltip');
+  assert.equal(term.getAttribute('aria-expanded'), 'true');
+  assert.equal(term.getAttribute('aria-describedby'), 'termPop');
+  assert.equal(announce.textContent, 'APY: Annual percentage yield.');
+  assert.equal(nodes.termPop.style.top, '128px', 'keyboard-opened popup sits under its term');
+  ctx.hideTerm();
+  assert.equal(nodes.termPop, undefined);
+  assert.equal(term.getAttribute('aria-expanded'), 'false');
+  assert.equal(term.getAttribute('aria-describedby'), null);
 });

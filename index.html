@@ -1660,6 +1660,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
 <!-- LOGIN MODAL -->
 <a href="#" class="skip-link" onclick="var p=document.querySelector('.page.active');if(p){p.setAttribute('tabindex','-1');p.focus();}return false;">Skip to content</a>
 <div aria-live="polite" aria-atomic="true" id="priceAnnounce" class="sr-only"></div>
+<div aria-live="polite" aria-atomic="true" id="termAnnounce" class="sr-only"></div>
 <div id="loginModal" role="dialog" aria-modal="true" aria-label="Sign in to FinPath" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:600;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
   <div style="background:#0b110c;border:1px solid rgba(134,239,172,.22);border-radius:24px;width:100%;max-width:460px;padding:36px 32px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto">
     <button onclick="closeLogin()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#888;font-size:22px;cursor:pointer;line-height:1" aria-label="Close">×</button>
@@ -2683,7 +2684,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
           <div class="p-metric"><div class="p-label">Total invested</div><div class="p-val" id="pInvested">$0.00</div></div>
           <div class="p-metric"><div class="p-label">Current value</div><div class="p-val" id="pCurrent">$0.00</div></div>
           <div class="p-metric"><div class="p-label">Total profit/loss</div><div class="p-val" id="pPnl">$0.00</div></div>
-          <div class="p-metric"><div class="p-label"><span class="term" role="button" tabindex="0" data-term="returns" onclick="showTerm(event,this.dataset.term)">Return %</span></div><div class="p-val" id="pReturn">0.00%</div></div>
+          <div class="p-metric"><div class="p-label"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="returns" onclick="showTerm(event,this.dataset.term)">Return %</span></div><div class="p-val" id="pReturn">0.00%</div></div>
         </div>
       </div>
     </div>
@@ -2692,7 +2693,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
       <div class="watch-grid" id="watchGrid"></div>
     </div>
     <div class="analytics-grid" id="allocWrap" style="display:none">
-      <div class="port-card"><div class="port-label"><span class="term" role="button" tabindex="0" data-term="sector allocation" onclick="showTerm(event,this.dataset.term)">Sector allocation</span></div><div style="position:relative;height:200px;margin-top:12px"><canvas id="allocChart" role="img" aria-label="Portfolio sector allocation chart"></canvas></div><div class="alloc-legend" id="allocLegend"></div></div>
+      <div class="port-card"><div class="port-label"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="sector allocation" onclick="showTerm(event,this.dataset.term)">Sector allocation</span></div><div style="position:relative;height:200px;margin-top:12px"><canvas id="allocChart" role="img" aria-label="Portfolio sector allocation chart"></canvas></div><div class="alloc-legend" id="allocLegend"></div></div>
       <div class="port-card"><div class="port-label">Top holdings</div><div id="holdList" style="margin-top:16px"></div></div>
       <div class="port-card"><div class="port-label">Dividend income (projected)</div><div id="divCard" style="margin-top:16px"><div class="skel-row" style="height:60px"></div></div></div>
     </div>
@@ -2734,7 +2735,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
       <p class="paper-thesis-tip">Each paper buy asks why you’re buying, what would prove you wrong, the move you expect, a timeframe, and how sure you are. You’ll see that note again when you sell.</p>
       <div class="pulse-grid" style="margin-bottom:22px">
         <div class="p-metric"><div class="p-label">Cash</div><div class="p-val" id="ppCash">$100,000.00</div></div>
-        <div class="p-metric"><div class="p-label"><span class="term" role="button" tabindex="0" data-term="positions value" onclick="showTerm(event,this.dataset.term)">Positions value</span></div><div class="p-val" id="ppEquity">$0.00</div></div>
+        <div class="p-metric"><div class="p-label"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="positions value" onclick="showTerm(event,this.dataset.term)">Positions value</span></div><div class="p-val" id="ppEquity">$0.00</div></div>
         <div class="p-metric"><div class="p-label">Total</div><div class="p-val" id="ppTotal">$100,000.00</div></div>
         <div class="p-metric"><div class="p-label">You vs S&amp;P 500</div><div class="p-val" id="ppVs">—</div></div>
       </div>
@@ -2805,12 +2806,12 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
     <div class="mk-section"><div class="mk-title">Sector heat map</div><div class="mk-sub">Today’s performance by sector (SPDR sector ETFs). Tap a sector for detail.</div><div class="heat-legend" id="heatLegend"><span class="heat-legend-item"><span class="heat-swatch heat-swatch-up" aria-hidden="true"></span>Green = up today</span><span class="heat-legend-item"><span class="heat-swatch heat-swatch-down" aria-hidden="true"></span>Red = down</span><span class="heat-legend-item"><span class="heat-scale" aria-hidden="true"></span>Stronger color ≈ a larger move</span></div><div class="heat-grid" id="heatGrid"><div class="skel-row" style="height:70px"></div><div class="skel-row" style="height:70px"></div><div class="skel-row" style="height:70px"></div></div><div id="heatDetail" style="margin-top:14px;font-size:13px;color:var(--muted)"></div></div>
     <div class="mk-section"><div class="mk-title">Stock screener</div><div class="mk-sub">Discover stocks by fundamentals across FinPath’s tracked universe.</div>
       <div class="scr-filters">
-        <div><label for="scrSector"><span class="term" role="button" tabindex="0" data-term="sector" onclick="showTerm(event,this.dataset.term)">Sector</span></label><select id="scrSector"><option value="">All sectors</option></select></div>
+        <div><label for="scrSector"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="sector" onclick="showTerm(event,this.dataset.term)">Sector</span></label><select id="scrSector"><option value="">All sectors</option></select></div>
         <div><label for="scrPrice">Max price ($)</label><input id="scrPrice" type="number" inputmode="decimal" placeholder="Any"></div>
-        <div><label for="scrPE"><span class="term" role="button" tabindex="0" data-term="P/E ratio" onclick="showTerm(event,this.dataset.term)">Max P/E</span></label><input id="scrPE" type="number" inputmode="decimal" placeholder="Any"></div>
-        <div><label for="scrDiv"><span class="term" role="button" tabindex="0" data-term="dividend yield" onclick="showTerm(event,this.dataset.term)">Min dividend yield %</span></label><input id="scrDiv" type="number" inputmode="decimal" step="0.1" placeholder="Any"></div>
-        <div><label for="scrCap"><span class="term" role="button" tabindex="0" data-term="market cap" onclick="showTerm(event,this.dataset.term)">Min market cap ($B)</span></label><input id="scrCap" type="number" inputmode="decimal" placeholder="Any"></div>
-        <div><label for="scrGuru"><span class="term" role="button" tabindex="0" data-term="Guru-owned" onclick="showTerm(event,this.dataset.term)">Guru-owned</span></label><select id="scrGuru"><option value="">Any</option></select></div>
+        <div><label for="scrPE"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="P/E ratio" onclick="showTerm(event,this.dataset.term)">Max P/E</span></label><input id="scrPE" type="number" inputmode="decimal" placeholder="Any"></div>
+        <div><label for="scrDiv"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="dividend yield" onclick="showTerm(event,this.dataset.term)">Min dividend yield %</span></label><input id="scrDiv" type="number" inputmode="decimal" step="0.1" placeholder="Any"></div>
+        <div><label for="scrCap"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="market cap" onclick="showTerm(event,this.dataset.term)">Min market cap ($B)</span></label><input id="scrCap" type="number" inputmode="decimal" placeholder="Any"></div>
+        <div><label for="scrGuru"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="Guru-owned" onclick="showTerm(event,this.dataset.term)">Guru-owned</span></label><select id="scrGuru"><option value="">Any</option></select></div>
       </div>
       <button class="ai-run-btn" onclick="runScreener()">Run screener</button>
       <div id="scrResults"><div class="empty">Set your filters and hit Run screener.</div></div>
@@ -2845,7 +2846,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
           </div>
           <button class="sp-run" onclick="runBacktest()">Run it →</button>
         </div>
-        <div style="font-size:12px;color:var(--muted);line-height:1.5;margin:-6px 0 14px">Tap a term: <span class="term" role="button" tabindex="0" data-term="S&amp;P 500" onclick="showTerm(event,this.dataset.term)">S&amp;P 500</span> · <span class="term" role="button" tabindex="0" data-term="Nasdaq 100" onclick="showTerm(event,this.dataset.term)">Nasdaq 100</span> · <span class="term" role="button" tabindex="0" data-term="APY" onclick="showTerm(event,this.dataset.term)">APY</span></div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;margin:-6px 0 14px">Tap a term: <span class="term" role="button" tabindex="0" aria-expanded="false" data-term="S&amp;P 500" onclick="showTerm(event,this.dataset.term)">S&amp;P 500</span> · <span class="term" role="button" tabindex="0" aria-expanded="false" data-term="Nasdaq 100" onclick="showTerm(event,this.dataset.term)">Nasdaq 100</span> · <span class="term" role="button" tabindex="0" aria-expanded="false" data-term="APY" onclick="showTerm(event,this.dataset.term)">APY</span></div>
         <div class="sp-quick">
           <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;align-self:center;margin-right:4px">Try:</span>
           <button class="sp-quick-btn" onclick="spPreset(50,10,10)">$50/mo · S&amp;P · 10yr</button>
@@ -2886,7 +2887,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
           <div class="cs-icon">🚀</div>
           <div class="cs-name">The Growth Tilt</div>
           <div class="cs-nick">Nasdaq-heavy portfolio</div>
-          <div class="cs-desc">Overweight tech and innovation via the <span class="term" role="button" tabindex="0" data-term="Nasdaq 100" onclick="showTerm(event,this.dataset.term)">Nasdaq 100</span>. Higher highs, deeper lows. If you can stomach a 40% drop without selling, you get the tech premium.</div>
+          <div class="cs-desc">Overweight tech and innovation via the <span class="term" role="button" tabindex="0" aria-expanded="false" data-term="Nasdaq 100" onclick="showTerm(event,this.dataset.term)">Nasdaq 100</span>. Higher highs, deeper lows. If you can stomach a 40% drop without selling, you get the tech premium.</div>
           <div class="cs-stat"><span class="cs-stat-label">Avg return</span><span class="cs-stat-val">~18%/yr</span></div>
           <div class="cs-try">Try in playground →</div>
         </div>
@@ -2895,7 +2896,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
           <div class="cs-name">The Safety Net</div>
           <div class="cs-nick">Emergency fund first</div>
           <div class="cs-desc">Before stocks, save 3–6 months of expenses in a high-yield savings account. Boring but non-negotiable — an emergency fund is what keeps a bad month from becoming a bad year.</div>
-          <div class="cs-stat"><span class="cs-stat-label">Where</span><span class="cs-stat-val">~3–5% <span class="term" role="button" tabindex="0" data-term="APY" onclick="showTerm(event,this.dataset.term)">APY</span> (rates vary)</span></div>
+          <div class="cs-stat"><span class="cs-stat-label">Where</span><span class="cs-stat-val">~3–5% <span class="term" role="button" tabindex="0" aria-expanded="false" data-term="APY" onclick="showTerm(event,this.dataset.term)">APY</span> (rates vary)</span></div>
           <div class="cs-try">Try in playground →</div>
         </div>
         <div class="cs-card" role="button" tabindex="0" onclick="spPreset(100,10,0)">
@@ -3208,7 +3209,7 @@ body:has(#paycheckModal.open) #loginNudge { display:none !important; }
     <div class="d-metrics">
       <div class="d-metric"><div class="d-mlabel">Live price</div><div class="d-mval" id="dPrice">--</div></div>
       <div class="d-metric"><div class="d-mlabel">Today</div><div class="d-mval" id="dToday">--</div></div>
-      <div class="d-metric"><div class="d-mlabel">Shares</div><div class="d-mval" id="dShares">--</div><div class="d-mlabel" style="margin-top:10px"><span class="term" role="button" tabindex="0" data-term="cost basis" onclick="showTerm(event,this.dataset.term)">Cost basis</span> / share</div><div class="d-mval" id="dCost">--</div><button class="btn-secondary" style="padding:5px 12px;font-size:11px;margin-top:8px" onclick="editBuyPrice()">✎ Edit buy price</button></div>
+      <div class="d-metric"><div class="d-mlabel">Shares</div><div class="d-mval" id="dShares">--</div><div class="d-mlabel" style="margin-top:10px"><span class="term" role="button" tabindex="0" aria-expanded="false" data-term="cost basis" onclick="showTerm(event,this.dataset.term)">Cost basis</span> / share</div><div class="d-mval" id="dCost">--</div><button class="btn-secondary" style="padding:5px 12px;font-size:11px;margin-top:8px" onclick="editBuyPrice()">✎ Edit buy price</button></div>
       <div class="d-metric"><div class="d-mlabel">Position value</div><div class="d-mval" id="dVal">--</div></div>
     </div>
     <div class="d-metric" style="margin-bottom:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">
@@ -4963,7 +4964,7 @@ function renderGold(){
 }
 
 function termBtn(term, label){
-  return '<button type="button" class="term" data-term="' + escapeHtml(term) + '" onclick="showTerm(event, this.getAttribute(\'data-term\'))">' + escapeHtml(label || term) + '</button>';
+  return '<button type="button" class="term" aria-expanded="false" data-term="' + escapeHtml(term) + '" onclick="showTerm(event, this.getAttribute(\'data-term\'))">' + escapeHtml(label || term) + '</button>';
 }
 function termChip(term, label){
   return '<button type="button" class="term-chip" data-term="' + escapeHtml(term) + '" onclick="showTerm(event, this.getAttribute(\'data-term\'))">' + escapeHtml(label || term) + '</button>';
@@ -7053,7 +7054,7 @@ document.addEventListener('keydown', function(e){
   const t = e.target;
   if((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && !/^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !(t.tagName === 'A' && t.hasAttribute('href'))){
     e.preventDefault();
-    if(t.classList.contains('term')){ const r = t.getBoundingClientRect(); showTerm({stopPropagation:function(){}, clientX:r.left, clientY:r.bottom}, t.dataset.term); }
+    if(t.classList.contains('term')){ showTerm({stopPropagation:function(){}, currentTarget:t}, t.dataset.term); }
     else t.click();
   }
 });
@@ -7594,14 +7595,15 @@ function glossaryWrap(text){
     const key = byLower[hit.toLowerCase()];
     if(!key || used[key]) return m;
     used[key] = 1;
-    return pre + '<span class="term" role="button" tabindex="0" data-term="' + escapeHtml(key) + '" onclick="showTerm(event,this.dataset.term)">' + hit + '</span>';
+    return pre + '<span class="term" role="button" tabindex="0" aria-expanded="false" data-term="' + escapeHtml(key) + '" onclick="showTerm(event,this.dataset.term)">' + hit + '</span>';
   });
 }
 // Visible label that opens the same definition popup as a lesson term.
 function termLabel(text, term){
   const key = term || text;
-  return '<span class="term" role="button" tabindex="0" data-term="' + escapeHtml(key) + '" onclick="showTerm(event,this.dataset.term)">' + escapeHtml(text) + '</span>';
+  return '<span class="term" role="button" tabindex="0" aria-expanded="false" data-term="' + escapeHtml(key) + '" onclick="showTerm(event,this.dataset.term)">' + escapeHtml(text) + '</span>';
 }
+let _termAnchor = null;   // the term whose definition popup is open
 function showTerm(ev, term){
   if(ev){ if(ev.preventDefault) ev.preventDefault(); if(ev.stopPropagation) ev.stopPropagation(); }
   hideTerm();
@@ -7609,10 +7611,20 @@ function showTerm(ev, term){
   if(!def) return;
   const pop = document.createElement('div');
   pop.className = 'term-pop'; pop.id = 'termPop';
+  pop.setAttribute('role', 'tooltip');
   pop.innerHTML = '<b style="color:var(--mint)">' + escapeHtml(term) + '</b><br>' + escapeHtml(def);
   document.body.appendChild(pop);
   let x = 24, y = 80;
   const anchor = ev && (ev.currentTarget || ev.target);
+  // The popup lives at the end of <body>, so screen readers would never reach it.
+  // Link it to the term and read the definition aloud through a polite live region.
+  if(anchor && anchor.setAttribute){
+    anchor.setAttribute('aria-expanded', 'true');
+    anchor.setAttribute('aria-describedby', 'termPop');
+    _termAnchor = anchor;
+  }
+  const say = document.getElementById('termAnnounce');
+  if(say){ say.textContent = ''; setTimeout(function(){ say.textContent = term + ': ' + def; }, 30); }
   const fromPointer = ev && typeof ev.clientX === 'number' && (ev.clientX > 1 || ev.clientY > 1);
   if(!fromPointer && anchor && anchor.getBoundingClientRect){
     const r = anchor.getBoundingClientRect();
@@ -7624,7 +7636,10 @@ function showTerm(ev, term){
   pop.style.top = Math.max(10, Math.min(y, window.innerHeight - 160)) + 'px';
   setTimeout(function(){ document.addEventListener('click', hideTerm, {once:true}); }, 10);
 }
-function hideTerm(){ const p = document.getElementById('termPop'); if(p) p.remove(); }
+function hideTerm(){
+  const p = document.getElementById('termPop'); if(p) p.remove();
+  if(_termAnchor){ _termAnchor.setAttribute('aria-expanded', 'false'); _termAnchor.removeAttribute('aria-describedby'); _termAnchor = null; }
+}
 
 // ── QUIZZES (keyed by lesson name; 3 questions each) ──
 const QUIZZES = {
