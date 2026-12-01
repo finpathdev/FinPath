@@ -358,3 +358,18 @@ test('glossary term popups are announced to screen readers and reset when closed
   assert.equal(term.getAttribute('aria-expanded'), 'false');
   assert.equal(term.getAttribute('aria-describedby'), null);
 });
+
+test('lesson calculator fields are labelled, results are announced, and quiz feedback takes focus', function(){
+  const ctx = {};
+  vm.runInNewContext(grab(html, 'calculatorFor') + '\nthis.calculatorFor = calculatorFor;', ctx);
+  ['Compound Interest', 'Renting vs Buying', 'Understanding Your Paycheck', 'How Credit Scores Work', 'Understanding Dividends'].forEach(function(name){
+    const box = ctx.calculatorFor(name);
+    const ids = Array.from(box.matchAll(/<input id="(\w+)"/g), function(m){ return m[1]; });
+    assert.ok(ids.length >= 3, name + ' has inputs');
+    ids.forEach(function(id){ assert.ok(box.includes('<label for="' + id + '">'), name + ' labels ' + id); });
+    assert.match(box, /class="calc-out" id="\w+" role="status" aria-live="polite"/, name + ' result is a live region');
+  });
+  const answer = grab(html, 'answerQuiz');
+  assert.match(answer, /why\.focus\(\)/);
+  assert.match(html, /id="quizWhy" tabindex="-1"/);
+});

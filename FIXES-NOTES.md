@@ -467,3 +467,10 @@ Left off the cards, on purpose: the rest of each book. Examples include Berkshir
 Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX, Honeywell Aerospace to HONA, Cerebras to CBRS, and Bending Spoons to BSP. Alcon's CUSIP H01301128 did not resolve there; the card uses ALC, the U.S. listing, and the note names the CUSIP. Seagate's CUSIP G7997R103 did not resolve; the issuer is Seagate Technology Holdings and the U.S. ticker is STX. Canadian National's U.S. ticker on that CUSIP is CNI.
 
 `node --check` passed on all three inline scripts and on `sw.js`. Cache is `finpath-v48`.
+
+## 2026-12-01 — Accessible lesson calculators and quiz feedback (finpath-v63)
+
+- The five lesson calculators (compound interest, rent vs buy, 401k match, credit score, DRIP) tie each label to its input with `for`, so screen readers name every field and tapping a label focuses its box on phones.
+- Each calculator result is a polite live region (`role="status"`), so the updated numbers are read out after an edit.
+- After answering a knowledge-check question, the answer buttons are disabled; focus now moves to the feedback ("Correct."/"Not quite." plus the explanation) instead of falling to the page, and Tab reaches Next question.
+- Stripe was not changed. `sw.js` cache is `finpath-v63`.
