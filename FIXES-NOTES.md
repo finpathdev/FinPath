@@ -474,3 +474,10 @@ Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX
 - Each calculator result is a polite live region (`role="status"`), so the updated numbers are read out after an edit.
 - After answering a knowledge-check question, the answer buttons are disabled; focus now moves to the feedback ("Correct."/"Not quite." plus the explanation) instead of falling to the page, and Tab reaches Next question.
 - Stripe was not changed. `sw.js` cache is `finpath-v63`.
+
+## 2026-12-02 — Balanced Real Estate Playbook and accurate lesson subtitles (finpath-v64)
+
+- The Real Estate Playbook lesson no longer claims real estate "created more millionaires than any other asset class" or that tenants let you "live for free." The leverage example now shows the downside too (a 10% drop on $50k down loses $25k, half the down payment) and notes costs come out of gains. House hacking mentions landlord work; the cash-flow section adds vacancy, ~1%/yr upkeep, and repair reserves; REITs note stock-like swings; crowdfunding notes accredited-investor limits, fees, and lock-ups. Ends with an education-not-a-recommendation line.
+- Its quiz explanations match (leverage cuts both ways; rent covers part or all of the mortgage; investment-property down payments about 15–25%). Answer keys unchanged.
+- Lesson subtitles now match the lesson text: Compound Interest says "starting at 18" (the lesson's example), Building Credit From Zero says "a solid score in about a year" (the lesson says ~670 within a year or so, no promise). Lesson names (used as keys) unchanged.
+- Stripe was not changed. `sw.js` cache is `finpath-v64`.
