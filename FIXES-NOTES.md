@@ -481,3 +481,11 @@ Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX
 - Its quiz explanations match (leverage cuts both ways; rent covers part or all of the mortgage; investment-property down payments about 15–25%). Answer keys unchanged.
 - Lesson subtitles now match the lesson text: Compound Interest says "starting at 18" (the lesson's example), Building Credit From Zero says "a solid score in about a year" (the lesson says ~670 within a year or so, no promise). Lesson names (used as keys) unchanged.
 - Stripe was not changed. `sw.js` cache is `finpath-v64`.
+
+## 2026-12-03 — Accurate How Credit Scores Work lesson (finpath-v65)
+
+- The lesson no longer says your score "will follow you for life," that loan rates are "determined almost entirely" by it, that employers check the score (they can view your report with written permission, not the score), or that a 750+ score beats "almost any other" money decision. Subtitle now: "What goes into your score, what it affects, and how to build it."
+- FICO weights are labelled as FICO's general guide ("about" each %), "Amounts owed" replaces a bare utilisation line, "never close your oldest card" becomes keep an old no-fee card open but dropping an unwanted annual-fee card can be fine, never borrow just for credit mix, and checking your own score does not hurt it.
+- New sections: most negative items drop off after about seven years; free reports at AnnualCreditReport.com; free app scores may use a different model. Building-from-zero steps match the Building Credit From Zero lesson (6–12 months, no promised number). Ends with an education-not-a-recommendation line.
+- Quiz: removed the unsourced "one missed payment costs 50–100 points" and "never close your oldest card" answers; the third question now teaches the ~7-year reporting window. Lesson name (the progress key) unchanged; regression test added.
+- Stripe was not changed. `sw.js` cache is `finpath-v65`.

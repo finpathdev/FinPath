@@ -373,3 +373,21 @@ test('lesson calculator fields are labelled, results are announced, and quiz fee
   assert.match(answer, /why\.focus\(\)/);
   assert.match(html, /id="quizWhy" tabindex="-1"/);
 });
+
+test('credit score lesson drops follow-you-for-life and never-close claims and sources its weights', function(){
+  const l = lesson('How Credit Scores Work');
+  assert.doesNotMatch(l.desc + l.content, /follow you for life|determined almost entirely|Never close your oldest card|saves you more money over your lifetime/);
+  assert.match(l.content, /FICO's published general guide/);
+  assert.match(l.content, /about seven years/);
+  assert.match(l.content, /AnnualCreditReport\.com/);
+  assert.match(l.content, /do not see the score itself/);
+  assert.match(l.content, /no one can promise a number/);
+  const qz = QUIZZES['How Credit Scores Work'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.doesNotMatch(JSON.stringify(qz), /never close your oldest card/i);
+  assert.match(qz[2].o[qz[2].a], /seven years/);
+});
