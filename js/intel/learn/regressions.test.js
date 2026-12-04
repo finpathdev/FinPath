@@ -391,3 +391,24 @@ test('credit score lesson drops follow-you-for-life and never-close claims and s
   assert.doesNotMatch(JSON.stringify(qz), /never close your oldest card/i);
   assert.match(qz[2].o[qz[2].a], /seven years/);
 });
+
+test('assets vs liabilities lesson uses the real definitions and drops the home-is-not-an-asset and every-wealthy-person claims', function(){
+  const l = lesson('Assets vs Liabilities: The Rule That Changes Everything');
+  assert.doesNotMatch(l.desc + l.content, /HOME IS NOT AN ASSET|CAR IS NOT AN ASSET|every wealthy person in history|Not by earning more|separates the rich from everyone else/);
+  assert.match(l.content, /NET WORTH = ASSETS − LIABILITIES/);
+  assert.match(l.content, /A home you own is an asset, and the mortgage on it is a liability/);
+  assert.match(l.content, /not the accounting definition/);
+  assert.match(l.content, /dividends are not guaranteed/);
+  assert.match(l.content, /Good Debt vs Bad Debt/);
+  assert.match(l.content, /not a recommendation to buy or sell/);
+  assert.ok(LESSONS.some(function(x){ return x && x.name === 'Good Debt vs Bad Debt'; }));
+  const qz = QUIZZES['Assets vs Liabilities: The Rule That Changes Everything'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.doesNotMatch(JSON.stringify(qz), /isn't the home you live in an asset|puts money in your pocket/);
+  assert.match(qz[0].o[qz[0].a], /minus everything you owe/);
+  assert.match(qz[1].o[qz[1].a], /home is an asset and the mortgage is a liability/);
+});

@@ -489,3 +489,11 @@ Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX
 - New sections: most negative items drop off after about seven years; free reports at AnnualCreditReport.com; free app scores may use a different model. Building-from-zero steps match the Building Credit From Zero lesson (6–12 months, no promised number). Ends with an education-not-a-recommendation line.
 - Quiz: removed the unsourced "one missed payment costs 50–100 points" and "never close your oldest card" answers; the third question now teaches the ~7-year reporting window. Lesson name (the progress key) unchanged; regression test added.
 - Stripe was not changed. `sw.js` cache is `finpath-v65`.
+
+## 2026-12-04 — Accurate Assets vs Liabilities lesson (finpath-v66)
+
+- The lesson (the second free lesson most beginners open) no longer says "your home is not an asset," "your car is not an asset," that this one concept "separates the rich from everyone else," or that "every wealthy person in history" got rich "not by earning more." Subtitle now: "What you own, what you owe, and which things actually pay you."
+- It now teaches the standard definitions (asset = something you own with value, liability = money you owe) and net worth = assets − liabilities with a worked example. The "does it pay you or cost you?" idea stays, labelled as a useful lens rather than the accounting definition. The home and car sections say they are assets (with the mortgage or loan as the liability) that do not pay income and have ongoing costs.
+- Income-producing assets now carry their risks (prices fall, dividends not guaranteed, rentals can lose money, many small businesses fail). Added "not all liabilities are bad" with a pointer to Good Debt vs Bad Debt, a spend-less-than-you-earn habit that admits earning more helps and nothing is guaranteed, and an education-not-a-recommendation line.
+- Quiz: replaced "why isn't the home you live in an asset?" and the "puts money in your pocket" definition with net worth and home/mortgage questions; the third question teaches the savings-and-investing habit. Lesson name (the progress and quiz key) unchanged; regression test added.
+- Stripe was not changed. `sw.js` cache is `finpath-v66`.

@@ -1,9 +1,9 @@
-// FinPath Service Worker — cache finpath-v65
+// FinPath Service Worker — cache finpath-v66
 // Handles offline caching so lessons and the shell keep working with no signal.
 // Live prices, filings, and API responses are intentionally NOT cached — those
 // must always be fresh.
 
-const CACHE = 'finpath-v65';
+const CACHE = 'finpath-v66';
 const scope = new URL(self.registration.scope);
 const shellPage = new URL('index.html', scope);
 const SHELL = [
