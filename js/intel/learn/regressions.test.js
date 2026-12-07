@@ -412,3 +412,23 @@ test('assets vs liabilities lesson uses the real definitions and drops the home-
   assert.match(qz[0].o[qz[0].a], /minus everything you owe/);
   assert.match(qz[1].o[qz[1].a], /home is an asset and the mortgage is a liability/);
 });
+
+test('inflation lesson teaches real return and trade-offs instead of exactly-what-to-do claims', function(){
+  const l = lesson('How Inflation Works and How to Beat It');
+  assert.doesNotMatch(l.desc + l.content, /exactly what to do|silent tax that nobody votes for|only buys about \$55|The enemy is doing nothing|you are getting poorer every year/);
+  assert.match(l.content, /REAL RETURN = YOUR RETURN − INFLATION/);
+  assert.match(l.content, /roughly 6–7% after inflation/);
+  assert.match(l.content, /not a promise/);
+  assert.match(l.content, /up to \$10,000 a year per person/);
+  assert.match(l.content, /last 3 months of interest/);
+  assert.match(l.content, /No single investment beats inflation every year/);
+  assert.match(l.content, /not a recommendation to buy or sell/);
+  const qz = QUIZZES['How Inflation Works and How to Beat It'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.doesNotMatch(JSON.stringify(qz), /A tax you vote for/);
+  assert.match(qz[2].o[qz[2].a], /losing about 2% of its buying power/);
+});

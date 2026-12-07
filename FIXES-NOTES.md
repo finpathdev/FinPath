@@ -497,3 +497,10 @@ Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX
 - Income-producing assets now carry their risks (prices fall, dividends not guaranteed, rentals can lose money, many small businesses fail). Added "not all liabilities are bad" with a pointer to Good Debt vs Bad Debt, a spend-less-than-you-earn habit that admits earning more helps and nothing is guaranteed, and an education-not-a-recommendation line.
 - Quiz: replaced "why isn't the home you live in an asset?" and the "puts money in your pocket" definition with net worth and home/mortgage questions; the third question teaches the savings-and-investing habit. Lesson name (the progress and quiz key) unchanged; regression test added.
 - Stripe was not changed. `sw.js` cache is `finpath-v66`.
+
+## 2026-12-07 — Accurate How Inflation Works lesson (finpath-v67)
+
+- The lesson no longer promises "exactly what to do about it," calls inflation "the silent tax that nobody votes for," says doing nothing is "the enemy," or uses the dated "$100 in 2000 only buys about $55" line (now: by CPI, what cost $100 in 2000 costs roughly $190 or more today). Subtitle now: "Why prices rise, what that does to your savings, and common ways people try to keep up."
+- New REAL RETURN = YOUR RETURN − INFLATION section with worked examples, the Fed's ~2% target and 2022's ~8%, and clearer purchasing-power table wording. "How to beat inflation" became "common ways people try to keep up (each has trade-offs)": stocks ~10% nominal / ~6–7% after inflation as an average, not a promise; real estate costs and price drops; TIPS price risk and taxable adjustments; I bond $10,000/yr limit, 1-year hold and 3-month interest penalty before 5 years. Ends with an education-not-a-recommendation line.
+- Quiz: removed the "A tax you vote for" distractor; the third question now teaches real return (1% savings vs 3% inflation ≈ −2% buying power a year). Lesson name (the progress and quiz key) unchanged; regression test added.
+- Stripe was not changed. `sw.js` cache is `finpath-v67`.
