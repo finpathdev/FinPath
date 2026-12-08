@@ -432,3 +432,24 @@ test('inflation lesson teaches real return and trade-offs instead of exactly-wha
   assert.doesNotMatch(JSON.stringify(qz), /A tax you vote for/);
   assert.match(qz[2].o[qz[2].a], /losing about 2% of its buying power/);
 });
+
+test('good vs bad debt lesson teaches real costs and risks instead of absolute borrowing rules', function(){
+  const l = lesson('Good Debt vs Bad Debt');
+  assert.doesNotMatch(l.desc + l.content, /keeps people from building wealth|while appreciating|designed to make you spend more|cheap money that lets you invest elsewhere|under any circumstances|destroy wealth faster/);
+  assert.match(l.content, /WHAT DEBT REALLY COSTS/);
+  assert.match(l.content, /costs around \$250 in interest/);
+  assert.match(l.content, /very hard to get rid of, even in bankruptcy/);
+  assert.match(l.content, /Leverage magnifies gains and losses/);
+  assert.match(l.content, /QUESTIONS TO ASK BEFORE YOU BORROW/);
+  assert.match(l.content, /a general guide, not a rule/);
+  assert.match(l.content, /not a recommendation to take on or pay off any specific loan/);
+  const qz = QUIZZES['Good Debt vs Bad Debt'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.doesNotMatch(JSON.stringify(qz), /Refinanced into crypto|guaranteed 20% return/);
+  assert.match(qz[0].o[qz[0].a], /credit card balance carried month to month/);
+  assert.match(qz[2].o[qz[2].a], /no guaranteed return/);
+});
