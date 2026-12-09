@@ -453,3 +453,25 @@ test('good vs bad debt lesson teaches real costs and risks instead of absolute b
   assert.match(qz[0].o[qz[0].a], /credit card balance carried month to month/);
   assert.match(qz[2].o[qz[2].a], /no guaranteed return/);
 });
+
+test('50/30/20 budgeting lesson labels the split as a general guide and teaches how to adjust it', function(){
+  const l = lesson('How to Actually Budget: The 50/30/20 Rule');
+  assert.doesNotMatch(l.desc + l.content, /Most people fail at budgeting|the difference between building wealth and running in place|The less you think about it after that the better|either need to earn more or cut costs/);
+  assert.match(l.content, /A GENERAL GUIDE, NOT A RULE YOU MUST HIT/);
+  assert.match(l.content, /All Your Worth/);
+  assert.match(l.content, /\$1,000 for needs, \$600 for wants and \$400 for the future/);
+  assert.match(l.content, /does not mean you failed/);
+  assert.match(l.content, /60\/30\/10 or 70\/20\/10/);
+  assert.match(l.content, /OTHER WAYS TO BUDGET/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation for how to split your own money/);
+  const qz = QUIZZES['How to Actually Budget: The 50/30/20 Rule'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.equal(qz[1].o[qz[1].a], '$400');
+  assert.match(qz[2].o[qz[2].a], /Costs are high compared with income/);
+  assert.doesNotMatch(JSON.stringify(qz), /Weak willpower/);
+});
