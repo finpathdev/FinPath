@@ -239,7 +239,7 @@ test('the offline shell is scoped to app entry pages and its own cache', async f
   const saved = new Map();
   const scope = 'https://example.com/FinPath/';
   const currentCache = 'finpath-v' + sw.match(/const CACHE = 'finpath-v(\d+)'/)[1];
-  const previousCache = 'finpath-v' + (Number(currentCache.slice(10)) - 1);
+  const previousCache = 'finpath-v' + (Number(currentCache.slice('finpath-v'.length)) - 1);
   const cache = {
     put: async function(url, response){ saved.set(String(url), response); },
     match: async function(url){ return saved.get(String(url)); }
@@ -474,4 +474,27 @@ test('50/30/20 budgeting lesson labels the split as a general guide and teaches 
   assert.equal(qz[1].o[qz[1].a], '$400');
   assert.match(qz[2].o[qz[2].a], /Costs are high compared with income/);
   assert.doesNotMatch(JSON.stringify(qz), /Weak willpower/);
+});
+
+test('emergency fund lesson labels the 3-6 month guide, teaches where to keep it, and drops absolute rules', function(){
+  const l = lesson('Emergency Funds: The Foundation of Everything');
+  assert.doesNotMatch(l.desc + l.content, /Before you invest a single dollar|The one account everyone needs|Non-negotiable|begin investing aggressively|at the worst possible moment/);
+  assert.match(l.content, /HOW MUCH \(A GENERAL GUIDE, NOT A RULE\)/);
+  assert.match(l.content, /essentials of \$2,000 a month → a full fund of about \$6,000 to \$12,000/);
+  assert.match(l.content, /about \$1,300 a year \(26 × \$50\)/);
+  assert.match(l.content, /\$250,000 per depositor, per bank, per ownership category/);
+  assert.match(l.content, /about 34% in roughly a month in early 2020/);
+  assert.match(l.content, /WHAT COUNTS AS AN EMERGENCY/);
+  assert.match(l.content, /any employer 401\(k\) match/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation of a specific bank, account or amount/);
+  const qz = QUIZZES['Emergency Funds: The Foundation of Everything'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /\$6,000 to \$12,000/);
+  assert.match(qz[2].o[qz[2].a], /general guide, not a strict rule/);
+  assert.doesNotMatch(JSON.stringify(qz), /Why build it BEFORE investing|Crypto"\]/);
 });
