@@ -498,3 +498,26 @@ test('emergency fund lesson labels the 3-6 month guide, teaches where to keep it
   assert.match(qz[2].o[qz[2].a], /general guide, not a strict rule/);
   assert.doesNotMatch(JSON.stringify(qz), /Why build it BEFORE investing|Crypto"\]/);
 });
+
+test('20s money mistakes lesson drops absolute rules and brand picks and teaches realistic fixes', function(){
+  const l = lesson('How to Avoid the 5 Most Expensive Money Mistakes People Make in Their 20s');
+  assert.doesNotMatch(l.desc + l.content, /non-negotiable|wealth destroyer|paid-off Honda|Always contribute|the five mistakes that cost the most|more than 15% of your gross/);
+  assert.match(l.content, /about 2\.4 times less/);
+  assert.match(l.content, /\$1,000 invested at 22 grows to about \$18,300 by 65/);
+  assert.match(l.content, /about 26 months with roughly \$770 in interest/);
+  assert.match(l.content, /about 12 months with roughly \$350 in interest/);
+  assert.match(l.content, /vesting/);
+  assert.match(l.content, /20\/4\/10 \(a general guide, not a rule\)/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation of a specific account, investment, card or car/);
+  const qz = QUIZZES['How to Avoid the 5 Most Expensive Money Mistakes People Make in Their 20s'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /about 2\.4 times more/);
+  assert.match(qz[1].o[qz[1].a], /About 12 months/);
+  assert.match(qz[2].o[qz[2].a], /vesting/);
+  assert.doesNotMatch(JSON.stringify(qz), /~4x more|Time in the market matters more than the amount/);
+});
