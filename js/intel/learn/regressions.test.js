@@ -521,3 +521,28 @@ test('20s money mistakes lesson drops absolute rules and brand picks and teaches
   assert.match(qz[2].o[qz[2].a], /vesting/);
   assert.doesNotMatch(JSON.stringify(qz), /~4x more|Time in the market matters more than the amount/);
 });
+
+test('financial goals lesson drops the named fund and absolute claims and teaches adjustable, worked goals', function(){
+  const l = lesson('How to Set Financial Goals That Actually Work');
+  assert.doesNotMatch(l.desc + l.content, /VOO|These never work|exactly three|financial dreams|Every financial goal needs/);
+  assert.match(l.content, /SMART GOALS \(A COMMON FRAMEWORK, NOT A RULE\)/);
+  assert.match(l.content, /1981 Management Review article by George T\. Doran/);
+  assert.match(l.content, /\$50 from each paycheck \(every two weeks\).*about \$1,300 in a year/);
+  assert.match(l.content, /about 12 months with roughly \$350 in interest/);
+  assert.match(l.content, /\$1,200 in 12 months is \$100 a month, about \$23 a week, or about \$3\.30 a day/);
+  assert.match(l.content, /no return is guaranteed/);
+  assert.match(l.content, /a general guide, not a rule; some people prefer one goal at a time/);
+  assert.match(l.content, /WHEN A GOAL ISN'T WORKING/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation of a specific account, investment or savings target/);
+  const qz = QUIZZES['How to Set Financial Goals That Actually Work'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /\$100 a month, about \$23 a week/);
+  assert.match(qz[1].o[qz[1].a], /about \$1,300 in a year/);
+  assert.match(qz[2].o[qz[2].a], /stocks can drop a lot in a year or two/);
+  assert.doesNotMatch(JSON.stringify(qz), /VOO|specific fund/);
+});
