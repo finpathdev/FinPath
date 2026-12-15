@@ -546,3 +546,31 @@ test('financial goals lesson drops the named fund and absolute claims and teache
   assert.match(qz[2].o[qz[2].a], /stocks can drop a lot in a year or two/);
   assert.doesNotMatch(JSON.stringify(qz), /VOO|specific fund/);
 });
+
+test('salary negotiation lesson drops promises and absolutes and teaches researched, realistic asks', function(){
+  const l = lesson('How to Negotiate Your Salary (And Why Most People Never Do)');
+  assert.doesNotMatch(l.desc + l.content, /Studies consistently show|highest-paid conversation|will not be rescinded|never a reason to pull|Employers expect negotiation\.|hundreds of thousands to your lifetime/);
+  assert.match(l.content, /WHY THE STARTING NUMBER MATTERS \(AN ILLUSTRATION, NOT A PROMISE\)/);
+  assert.match(l.content, /Over 30 years that adds up to about \$238,000 more in total pay before taxes\. Over 40 years, about \$377,000/);
+  assert.match(l.content, /\$3,000 a year more: about \$250 a month, or about \$115 per two-week paycheck, before taxes/);
+  assert.match(l.content, /WHEN THERE MAY BE LITTLE ROOM/);
+  assert.match(l.content, /Occupational Employment and Wage Statistics \(OEWS\)/);
+  assert.match(l.content, /CAN AN OFFER BE PULLED\?\nIt is uncommon after a polite, reasonable ask/);
+  assert.match(l.content, /retirement match, and its vesting schedule/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation of a specific salary, employer or negotiating tactic/);
+  const gap = (y) => 5000 * (Math.pow(1.03, y) - 1) / 0.03;
+  assert.equal(Math.round(gap(30) / 1000), 238);
+  assert.equal(Math.round(gap(40) / 1000), 377);
+  assert.equal(Math.round(3000 / 26), 115);
+  const qz = QUIZZES['How to Negotiate Your Salary (And Why Most People Never Do)'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /about \$250 a month, or about \$115 per two-week paycheck/);
+  assert.match(qz[1].o[qz[1].a], /BLS wage data/);
+  assert.match(qz[2].o[qz[2].a], /accept if the offer still works for you/);
+  assert.doesNotMatch(JSON.stringify(qz), /highest-paid conversation|\$200k\+/);
+});
