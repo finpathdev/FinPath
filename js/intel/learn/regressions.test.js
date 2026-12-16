@@ -574,3 +574,28 @@ test('salary negotiation lesson drops promises and absolutes and teaches researc
   assert.match(qz[2].o[qz[2].a], /accept if the offer still works for you/);
   assert.doesNotMatch(JSON.stringify(qz), /highest-paid conversation|\$200k\+/);
 });
+
+test('building credit lesson drops exact-path and brand picks and teaches realistic, age-aware steps', function(){
+  const l = lesson('Building Credit From Zero: A Step by Step Guide');
+  assert.doesNotMatch(l.desc + l.content, /the exact path|Discover, Capital One|Nothing else\.|Never carry a balance|solid score in about a year/);
+  assert.match(l.content, /IF YOU ARE UNDER 18:/);
+  assert.match(l.content, /under 21 federal law requires that you show your own income or have a co-signer/);
+  assert.match(l.content, /their late payments or high balances can show up on your report too/);
+  assert.match(l.content, /Utilization: \$15 \/ \$200 = 7\.5% of your limit/);
+  assert.match(l.content, /reports to all three credit bureaus/);
+  assert.match(l.content, /up to 7 years/);
+  assert.match(l.content, /no one can promise a number/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation of a specific card, bank or credit product/);
+  assert.equal(15 / 200 * 100, 7.5);
+  const qz = QUIZZES['Building Credit From Zero: A Step by Step Guide'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /authorized user/);
+  assert.match(qz[1].o[qz[1].a], /about 7\.5% of your limit and pay no interest/);
+  assert.match(qz[2].o[qz[2].a], /after any balance you owe is paid/);
+  assert.doesNotMatch(JSON.stringify(qz), /Banks hate young people/);
+});
