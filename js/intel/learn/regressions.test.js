@@ -599,3 +599,30 @@ test('building credit lesson drops exact-path and brand picks and teaches realis
   assert.match(qz[2].o[qz[2].a], /after any balance you owe is paid/);
   assert.doesNotMatch(JSON.stringify(qz), /Banks hate young people/);
 });
+
+test('first credit card lesson drops brand picks and save-thousands claims and teaches real costs', function(){
+  const l = lesson('How to Choose Your First Credit Card');
+  assert.doesNotMatch(l.desc + l.content, /save you thousands|BEST FIRST CARDS|Chase Freedom|Discover it|Quicksilver|is enough to start a credit history/);
+  assert.match(l.content, /Under 21, federal law requires that you show your own income or have a co-signer/);
+  assert.match(l.content, /hard inquiry/);
+  assert.match(l.content, /about \$6,333 of spending a year/);
+  assert.match(l.content, /about \$10 in interest per month/);
+  assert.match(l.content, /Under 30% is a common general guide/);
+  assert.match(l.content, /up to 7 years/);
+  assert.match(l.content, /no one can promise a score or a timeline/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not a recommendation of a specific card, bank or credit product/);
+  assert.equal(Math.round(95 / 0.015), 6333);
+  assert.equal(500 * 0.24 / 12, 10);
+  assert.equal(Math.round(100 * 12 * 0.015), 18);
+  const qz = QUIZZES['How to Choose Your First Credit Card'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /About \$10/);
+  assert.match(qz[1].o[qz[1].a], /About \$6,333/);
+  assert.match(qz[2].o[qz[2].a], /one card at a time/);
+});
+
