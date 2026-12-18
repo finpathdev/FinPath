@@ -626,3 +626,32 @@ test('first credit card lesson drops brand picks and save-thousands claims and t
   assert.match(qz[2].o[qz[2].a], /one card at a time/);
 });
 
+test('paycheck lesson drops blanket 20-35% and always-match claims and teaches worked stub math and 1099 basics', function(){
+  const l = lesson('Understanding Your Paycheck: Where Does the Money Go?');
+  assert.doesNotMatch(l.desc + l.content, /Breaking down every deduction|Most people look at a paycheck and feel lost|For most people the gap is about 20–35%|contribute at least enough to get all of it/);
+  assert.match(l.content, /\$1,000 in gross pay/);
+  assert.match(l.content, /-\$62\.00/);
+  assert.match(l.content, /-\$14\.50/);
+  assert.match(l.content, /-\$76\.50/);
+  assert.match(l.content, /about \$883\.50/);
+  assert.match(l.content, /IRS Tax Withholding Estimator/);
+  assert.match(l.content, /annual cap/);
+  assert.match(l.content, /vesting schedule/);
+  assert.match(l.content, /1099/);
+  assert.match(l.content, /15\.3%/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not personal tax, legal or benefits advice/);
+  assert.equal(1000 * 0.062, 62);
+  assert.equal(1000 * 0.0145, 14.5);
+  assert.equal(1000 - 76.5 - 40, 883.5);
+  const qz = QUIZZES['Understanding Your Paycheck: Where Does the Money Go?'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /\$76\.50/);
+  assert.match(qz[1].o[qz[1].a], /review your W-4/);
+  assert.match(qz[2].o[qz[2].a], /No taxes are withheld/);
+  assert.doesNotMatch(JSON.stringify(qz), /Only rich states charge it/);
+});

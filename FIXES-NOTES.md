@@ -561,3 +561,9 @@ Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX
 - Quiz: replaced plain recall questions with a 24% APR interest worked example, a $95-fee break-even question and an apply-one-card-at-a-time question. Lesson name (the progress and quiz key) unchanged; regression test added.
 - Stripe was not changed. `sw.js` cache is `finpath-v75`.
 
+## 2026-12-18 — Accurate paycheck lesson (finpath-v76)
+
+- The lesson no longer says "Most people look at a paycheck and feel lost," claims the gross-to-net gap is "about 20–35%" for most people (it can be 8–15% for part-time/teen earners under the standard deduction, or 25–35%+ with state tax and benefits), or tells everyone to "contribute at least enough to get all of" a 401(k) match regardless of essentials. Subtitle now: "How to read a pay stub, what each deduction does, and which ones you can actually change."
+- Added a worked $1,000 biweekly W-2 paycheck illustration ($62.00 Social Security + $14.50 Medicare = $76.50 FICA, ~$40 federal withholding → ~$883.50 net before state tax or optional benefits), balanced W-4 refund vs. under-withholding guidance with the free IRS Tax Withholding Estimator and standard-deduction note for part-time/teen jobs, the Social Security annual wage cap and Medicare no-cap/additional-tax note, Roth 401(k) option and vesting alongside starter-fund priority, HSA rollover vs. FSA carryover/grace-period rules, a W-2 vs. 1099 contractor section (no withholding + ~15.3% self-employment tax), trade-offs, and a not-tax-advice line.
+- Quiz: replaced plain recall questions (including the "Only rich states charge it" distractor) with a $1,000 FICA worked example ($76.50), a W-4/refund nuance question, and a W-2 vs. 1099 question. Lesson name (the progress, quiz and calculator/link key) unchanged; regression test added.
+- Stripe was not changed. `sw.js` cache is `finpath-v76`.
