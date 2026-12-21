@@ -655,3 +655,31 @@ test('paycheck lesson drops blanket 20-35% and always-match claims and teaches w
   assert.match(qz[2].o[qz[2].a], /No taxes are withheld/);
   assert.doesNotMatch(JSON.stringify(qz), /Only rich states charge it/);
 });
+
+test('psychology of money lesson drops unsourced 80/20 and zero-willpower claims and teaches sourced biases and realistic habits', function(){
+  const l = lesson('The Psychology of Money: Why Smart People Make Bad Financial Decisions');
+  assert.doesNotMatch(l.desc + l.content, /cost people thousands every year|80% behaviour and 20% knowledge|requires zero willpower|Every time income rises, spending rises/);
+  assert.match(l.content, /Kahneman and Amos Tversky/);
+  assert.match(l.content, /Prospect Theory, 1979/);
+  assert.match(l.content, /\$1,000 in a broad index fund/);
+  assert.match(l.content, /\$200 loss/);
+  assert.match(l.content, /24% APR/);
+  assert.match(l.content, /would I buy it again/);
+  assert.match(l.content, /FOMO AND HERD MENTALITY/);
+  assert.match(l.content, /\$200 a month/);
+  assert.match(l.content, /overdraft fee/);
+  assert.match(l.content, /24 to 72 hours/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not personal financial, investment or tax advice/);
+  assert.equal(1000 * 0.2, 200);
+  const qz = QUIZZES['The Psychology of Money: Why Smart People Make Bad Financial Decisions'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /buy this stock again/);
+  assert.match(qz[1].o[qz[1].a], /more strongly than the pleasure of an equal gain/);
+  assert.match(qz[2].o[qz[2].a], /Put part of the raise/);
+  assert.doesNotMatch(JSON.stringify(qz), /80% behaviour/);
+});
