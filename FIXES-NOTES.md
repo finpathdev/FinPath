@@ -575,3 +575,11 @@ Ticker notes: OpenFIGI mapped Pershing Square Inc. to PS, SpaceX Class A to SPCX
 - Replaced "zero willpower" automation with realistic habits (automate when income is steady with an overdraft buffer, 24–72 hour cooling-off pause, writing down your "why," checking portfolios less often), added trade-offs (emotions as healthy caution, irregular-income automation risk) and a not-financial-advice line.
 - Quiz: replaced the unsourced "80% behaviour, 20% knowledge" question with a $500→$300 sunk-cost scenario, a sourced loss-aversion question, and a $200 raise lifestyle-creep question. Lesson name (progress, quiz and patterns.js key) unchanged; regression test added.
 - Stripe was not changed. `sw.js` cache is `finpath-v77`.
+
+## 2026-12-22 — Accurate financial-news-literacy lesson (finpath-v78)
+
+- The lesson no longer says "The media is not trying to help you invest well," claims "timing articles are almost always wrong," tells readers that "Successful long-term investors ignore most financial media entirely," or uses a stale "This stock will double in 2026" headline example. Subtitle now: "How to tell reporting from hype, check primary sources, and read headlines in context."
+- Balanced how financial media incentives work (ads, clicks, affiliate referrals, FTC disclosure rules for paid endorsements) while noting genuinely useful journalism. Added a worked points-vs.-percentages example (400-point Dow drop on a 40,000 index = 1.0%, vs. 4.0% at 10,000) and a truncated Y-axis chart check, SEC Form 13F 45-day lag context, survivorship bias on social posts, and a 4-step filter pointing beginners to primary sources (SEC EDGAR at sec.gov, Federal Reserve, BLS at bls.gov).
+- Added trade-offs (ignoring all news can miss real fee, tax, company-risk, or scam updates; hourly headline-checking fuels overtrading) and a not-investment-or-media-advice line.
+- Quiz: replaced the stale "double in 2026" and cartoonish "Panic" questions with a 400-point/40,000 worked percentage question, a primary-source SEC EDGAR verification question, and an incentives/red-flag question. Lesson name (progress, quiz, and News-tab cue key) unchanged; regression test added.
+- Stripe was not changed. `sw.js` cache is `finpath-v78`.

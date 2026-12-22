@@ -683,3 +683,28 @@ test('psychology of money lesson drops unsourced 80/20 and zero-willpower claims
   assert.match(qz[2].o[qz[2].a], /Put part of the raise/);
   assert.doesNotMatch(JSON.stringify(qz), /80% behaviour/);
 });
+
+test('financial news lesson drops sweeping anti-media claims and stale 2026 red flag, and teaches points-vs-percentages and primary sources', function(){
+  const l = lesson('How to Read a Financial News Article Without Being Misled');
+  assert.doesNotMatch(l.desc + l.content, /The media is not trying to help you invest well|ignore most financial media entirely|timing articles are almost always wrong|double in 2026/);
+  assert.match(l.content, /400 ÷ 40,000 = 1\.0%/);
+  assert.match(l.content, /4\.0% move/);
+  assert.match(l.content, /FTC requires clear disclosure/);
+  assert.match(l.content, /EDGAR database \(sec\.gov\)/);
+  assert.match(l.content, /Bureau of Labor Statistics \(bls\.gov\)/);
+  assert.match(l.content, /SEC Form 13F/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not personal investment or media advice/);
+  assert.equal(400 / 40000, 0.01);
+  assert.equal(400 / 10000, 0.04);
+  const qz = QUIZZES['How to Read a Financial News Article Without Being Misled'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /1% \(400 ÷ 40,000\)/);
+  assert.match(qz[1].o[qz[1].a], /sec\.gov/);
+  assert.match(qz[2].o[qz[2].a], /double next year/);
+  assert.doesNotMatch(JSON.stringify(qz), /double in 2026|Panic/);
+});
