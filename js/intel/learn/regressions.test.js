@@ -708,3 +708,38 @@ test('financial news lesson drops sweeping anti-media claims and stale 2026 red 
   assert.match(qz[2].o[qz[2].a], /double next year/);
   assert.doesNotMatch(JSON.stringify(qz), /double in 2026|Panic/);
 });
+
+test('taxes lesson drops blanket 401(k) directive and adds worked 2026 marginal-bracket, capital-gains, earned-income and HSA accuracy', function(){
+  const l = lesson('The Truth About Taxes');
+  assert.doesNotMatch(l.desc + l.content, /How to legally keep more of your money|contribute at least enough to get all of it|most tax-advantaged account most people can open/);
+  assert.match(l.content, /\$16,100/);
+  assert.match(l.content, /\$33,900/);
+  assert.match(l.content, /\$3,820/);
+  assert.match(l.content, /7\.6%/);
+  assert.match(l.content, /\$49,450/);
+  assert.match(l.content, /\$120 \(12%\)/);
+  assert.match(l.content, /\$24,500/);
+  assert.match(l.content, /Roth 401\(k\)/);
+  assert.match(l.content, /\$7,500/);
+  assert.match(l.content, /capped at your earned income/);
+  assert.match(l.content, /claimed as a dependent/);
+  assert.match(l.content, /California and New Jersey/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not personal tax, legal, or financial advice/);
+  const taxable = 50000 - 16100;
+  const tax = 12400 * 0.10 + (taxable - 12400) * 0.12;
+  assert.equal(taxable, 33900);
+  assert.equal(tax, 3820);
+  assert.equal(Math.round((tax / 50000) * 1000) / 10, 7.6);
+  assert.equal(1000 * 0.12, 120);
+  const qz = QUIZZES['The Truth About Taxes'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /\$3,820/);
+  assert.match(qz[1].o[qz[1].a], /\$2,000/);
+  assert.match(qz[2].o[qz[2].a], /Only when you sell at a profit/);
+  assert.doesNotMatch(JSON.stringify(qz), /A company car|Always contribute at least enough/);
+});
