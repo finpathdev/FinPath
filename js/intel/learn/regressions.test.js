@@ -743,3 +743,50 @@ test('taxes lesson drops blanket 401(k) directive and adds worked 2026 marginal-
   assert.match(qz[2].o[qz[2].a], /Only when you sell at a profit/);
   assert.doesNotMatch(JSON.stringify(qz), /A company car|Always contribute at least enough/);
 });
+
+test('compound interest lesson drops clickbait subtitle and adds worked simple-vs-compound, debt, fee and Rule of 72 accuracy', function(){
+  const l = lesson('The Power of Compound Interest');
+  assert.equal(l.name, 'The Power of Compound Interest');
+  assert.doesNotMatch(l.desc + l.content, /beats starting at 30 by hundreds of thousands|Fidelity, Schwab, or Vanguard|The best day to start was earlier/);
+  assert.match(l.desc, /debt and fees/);
+  assert.match(l.content, /hypothetical illustration/);
+  assert.match(l.content, /not a guaranteed or promised return/);
+  assert.match(l.content, /\$1,102\.50/);
+  assert.match(l.content, /\$1,628\.89/);
+  assert.match(l.content, /about \$1\.24 million/);
+  assert.match(l.content, /about \$459,000/);
+  assert.match(l.content, /never "too late."/);
+  assert.match(l.content, /about \$81,000/);
+  assert.match(l.content, /about 11\.9/);
+  assert.match(l.content, /about \$1,268/);
+  assert.match(l.content, /about \$74,000/);
+  assert.match(l.content, /about \$57,400/);
+  assert.match(l.content, /under 18/);
+  assert.match(l.content, /TRADE-OFFS TO KNOW/);
+  assert.match(l.content, /not personal financial or investment advice/);
+  // Simple vs. compound on $1,000 at 5%
+  assert.equal(1000 + 1000 * 0.05 * 2, 1100);
+  assert.equal(Math.round(1000 * Math.pow(1.05, 2) * 100) / 100, 1102.5);
+  assert.equal(Math.round(1000 * Math.pow(1.05, 10) * 100) / 100, 1628.89);
+  // Monthly-contribution illustrations (end-of-month deposits)
+  assert.equal(Math.round(fvMonthly(200, 8, 47)), 1242475);
+  assert.equal(Math.round(fvMonthly(200, 8, 35)), 458776);
+  assert.equal(Math.round(fvMonthly(100, 7, 25)), 81007);
+  assert.equal(Math.round(fvMonthly(100, 7, 35)), 180105);
+  // Rule of 72, card debt, fees
+  assert.equal(72 / 6, 12);
+  assert.equal(Math.round(Math.log(2) / Math.log(1.06) * 10) / 10, 11.9);
+  assert.equal(Math.round(1000 * Math.pow(1 + 0.24 / 12, 12)), 1268);
+  assert.equal(Math.round(10000 * Math.pow(1.069, 30)), 74017);
+  assert.equal(Math.round(10000 * Math.pow(1.06, 30)), 57435);
+  const qz = QUIZZES['The Power of Compound Interest'];
+  assert.equal(qz.length, 3);
+  for(const item of qz){
+    assert.ok(item.a >= 0 && item.a < item.o.length);
+    assert.ok(item.w.length > 20);
+  }
+  assert.match(qz[0].o[qz[0].a], /\$1,102\.50/);
+  assert.match(qz[1].o[qz[1].a], /About 12 years/);
+  assert.match(qz[2].o[qz[2].a], /\$1,268/);
+  assert.doesNotMatch(JSON.stringify(qz), /Who wins|second best|Ideal stock count|Neither beats inflation/);
+});
